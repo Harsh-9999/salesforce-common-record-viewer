@@ -1,0 +1,170 @@
+<template>
+
+    <!-- ================= LOADING ================= -->
+    <template if:true={isLoading}>
+        <lightning-card>
+            <lightning-layout vertical-align="center" class="slds-p-around_medium">
+                <lightning-layout-item>
+                    <lightning-spinner
+                        alternative-text="Loading"
+                        size="medium">
+                    </lightning-spinner>
+                </lightning-layout-item>
+            </lightning-layout>
+        </lightning-card>
+    </template>
+
+    <!-- ================= ERROR ================= -->
+    <template if:true={hasError}>
+        <lightning-card title="Error" icon-name="utility:error">
+            <lightning-layout class="slds-p-around_medium">
+                <lightning-layout-item>
+                    <lightning-formatted-text
+                        value={errorMessage}
+                        class="slds-text-color_error">
+                    </lightning-formatted-text>
+                </lightning-layout-item>
+            </lightning-layout>
+        </lightning-card>
+    </template>
+
+    <!-- ================= ACCOUNT ================= -->
+    <template if:true={isAccount}>
+        <lightning-card title={contactTitle} icon-name="standard:contact">
+
+            <lightning-layout class="slds-p-around_small">
+                <lightning-layout-item>
+                    <lightning-formatted-text
+                        value={contactCountLabel}
+                        class="slds-text-heading_small">
+                    </lightning-formatted-text>
+                </lightning-layout-item>
+            </lightning-layout>
+
+            <template if:true={hasContacts}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={contactRecords}
+                    columns={contactColumns}
+                    hide-checkbox-column
+                    show-row-number-column>
+                </lightning-datatable>
+            </template>
+
+            <template if:false={hasContacts}>
+                <lightning-layout class="slds-p-around_medium">
+                    <lightning-layout-item>
+                        <lightning-formatted-text
+                            value="No contacts found for this account."
+                            class="slds-text-color_weak">
+                        </lightning-formatted-text>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+
+        </lightning-card>
+    </template>
+
+    <!-- ================= CONTACT ================= -->
+    <template if:true={isContact}>
+        <lightning-card title="Contact Details" icon-name="standard:contact">
+
+            <lightning-record-view-form
+                record-id={recordId}
+                object-api-name={objectApiName}>
+
+                <lightning-layout multiple-rows class="slds-p-around_small">
+                    <template for:each={contactDetailFields} for:item="field">
+                        <lightning-layout-item
+                            key={field.name}
+                            size="6"
+                            padding="around-small">
+
+                            <lightning-output-field
+                                field-name={field.name}
+                                variant="label-stacked">
+                            </lightning-output-field>
+
+                        </lightning-layout-item>
+                    </template>
+                </lightning-layout>
+
+            </lightning-record-view-form>
+
+        </lightning-card>
+
+        <!-- ========== RELATED ACCOUNT ========== -->
+        <template if:true={accountDetailFields.length}>
+            <lightning-card title="Related Account Details" icon-name="standard:account">
+
+                <lightning-record-view-form
+                    record-id={relatedAccountId}
+
+                    object-api-name="Account">
+
+                    <lightning-layout multiple-rows class="slds-p-around_small">
+                        <template for:each={accountDetailFields} for:item="field">
+                            <lightning-layout-item
+                                key={field.name}
+                                size="6"
+                                padding="around-small">
+
+                                <lightning-output-field
+                                    field-name={field.name}
+                                    variant="label-stacked">
+                                </lightning-output-field>
+
+                            </lightning-layout-item>
+                        </template>
+                    </lightning-layout>
+
+                </lightning-record-view-form>
+
+            </lightning-card>
+        </template>
+    </template>
+
+    <!-- ================= OPPORTUNITY (CLOSED WON) ================= -->
+    <template if:true={isValidOpportunity}>
+        <lightning-card title="Opportunity Details" icon-name="standard:opportunity">
+
+            <lightning-record-view-form
+                record-id={recordId}
+                object-api-name={objectApiName}>
+
+                <lightning-layout multiple-rows class="slds-p-around_small">
+                    <template for:each={opportunityFields} for:item="field">
+                        <lightning-layout-item
+                            key={field.name}
+                            size="6"
+                            padding="around-small">
+
+                            <lightning-output-field
+                                field-name={field.name}
+                                variant="label-stacked">
+                            </lightning-output-field>
+
+                        </lightning-layout-item>
+                    </template>
+                </lightning-layout>
+
+            </lightning-record-view-form>
+
+        </lightning-card>
+    </template>
+
+    <!-- ================= OPPORTUNITY (INVALID) ================= -->
+    <template if:true={isInvalidOpportunity}>
+        <lightning-card title="Invalid Opportunity" icon-name="utility:warning">
+            <lightning-layout class="slds-p-around_medium">
+                <lightning-layout-item>
+                    <lightning-formatted-text
+                        value="This opportunity is not in 'Closed Won' stage. Only Closed Won opportunities can be displayed."
+                        class="slds-text-color_error slds-text-heading_small">
+                    </lightning-formatted-text>
+                </lightning-layout-item>
+            </lightning-layout>
+        </lightning-card>
+    </template>
+
+</template>
